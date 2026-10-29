@@ -1,0 +1,14 @@
+# Third-party skills for the Codex agent team
+# Format: repository|skill-name
+
+mattpocock/skills|code-review
+mattpocock/skills|diagnosing-bugs
+mattpocock/skills|grill-with-docs
+mattpocock/skills|tdd
+mattpocock/skills|domain-modeling
+
+vercel-labs/skills|find-skills
+vercel-labs/agent-skills|web-design-guidelines
+
+supabase/agent-skills|supabase
+supabase/agent-skills|supabase-postgres-best-practices
