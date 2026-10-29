@@ -1,0 +1,23 @@
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*credentials*
+*secrets*
+*token*
+
+# Local configuration
+config.toml
+config.toml.backup
+*.backup
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+
+# Dependencies
+node_modules/
+__pycache__/
