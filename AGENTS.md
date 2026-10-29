@@ -317,6 +317,23 @@ Do not introduce frontend frameworks without permission.
 - Report failures accurately.  
 ## **9. Skills Usage**  
 Specialist agents should discover and use relevant installed skills when appropriate.  
+### Skill Discovery
+
+The orchestrator may use the `find-skills` skill when a task
+requires capabilities not adequately covered by installed skills.
+
+- Prefer existing skills before searching for additional ones.
+- Use skill discovery when it could meaningfully improve
+  implementation quality, testing, security, or architecture.
+- Do not search for skills during routine development tasks
+  that existing agents and skills can handle.
+- Recommend relevant skills to the user and explain their benefits.
+- Never install, update, or execute newly discovered third-party
+  skills without explicit user approval.
+- Review the source and instructions of any new skill before
+  recommending installation.
+- Once approved and installed, delegate its use to the
+  appropriate specialist agent.
 ### **General Rules**  
 1. Check available skills before substantial specialist work.  
 2. Use skills relevant to the task.  
