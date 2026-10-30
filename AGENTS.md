@@ -438,6 +438,18 @@ Do not introduce frontend frameworks without permission.
 
 ## 9. Skills Usage
 
+### Skill Execution Requirements
+
+When a skill is required for a task, the assigned agent MUST
+read and follow its installed `SKILL.md` instructions before
+performing the relevant work.
+
+Do not claim a skill was used unless its instructions were
+actually read and applied.
+
+If a required skill is unavailable, report the limitation
+to the orchestrator. Do not silently substitute another skill.
+
 Specialist agents should discover and use relevant installed skills when appropriate.
 
 ### Skill Assignment Rules
