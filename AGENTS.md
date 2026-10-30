@@ -440,6 +440,53 @@ Do not introduce frontend frameworks without permission.
 
 Specialist agents should discover and use relevant installed skills when appropriate.
 
+### Skill Assignment Rules
+
+The orchestrator must ensure that relevant installed skills
+are assigned to specialist agents when appropriate.
+
+#### Requirements — grill-with-docs
+- Mandatory for every genuinely new software project.
+- Owned by the orchestrator.
+- Follow the New Project Initialization workflow.
+
+#### Test-Driven Development — tdd
+- Use the installed `tdd` skill for new backend business logic,
+  API endpoints, and significant bug fixes when practical.
+- Prefer the Red → Green → Refactor cycle.
+- Write a failing test before implementing the functionality.
+- Run the test to confirm the expected failure.
+- Implement the minimum functionality needed to pass.
+- Refactor while keeping the tests passing.
+- The backend or frontend developer owns implementation.
+- The tester may help design tests and independently verify results.
+- Do not require TDD for trivial visual changes, documentation,
+  configuration changes, or tasks where it provides little value.
+- If TDD is impractical, explain why and use appropriate
+  automated tests instead.
+
+#### Code Review — code-review
+- The reviewer should use the installed `code-review` skill
+  for substantial implementation changes.
+- Review correctness, security, maintainability,
+  architecture, and test coverage.
+- Keep the review independent from implementation.
+
+#### Debugging — diagnosing-bugs
+- Use the installed `diagnosing-bugs` skill for complex,
+  recurring, or unclear bugs.
+- Identify and verify the root cause before implementing fixes.
+- Avoid speculative changes without supporting evidence.
+
+#### Domain Modeling — domain-modeling
+- The architect should use the installed `domain-modeling`
+  skill when designing applications with substantial
+  business rules, entities, or relationships.
+- The backend developer should follow the resulting
+  domain model during implementation.
+- Avoid unnecessary domain-modeling complexity
+  for simple CRUD applications.
+
 ### Skill Discovery
 
 The orchestrator may use the `find-skills` skill when a task requires capabilities not adequately covered by installed skills.
