@@ -1,14 +1,22 @@
 # Third-party skills for the Codex agent team
 # Format: repository|skill-name
+#
+# Custom skills are managed by install.sh.
+# UI/UX Pro Max is installed separately by install-skills.sh.
 
+# Matt Pocock's skills
 mattpocock/skills|code-review
 mattpocock/skills|diagnosing-bugs
 mattpocock/skills|grill-with-docs
 mattpocock/skills|tdd
 mattpocock/skills|domain-modeling
 
+# Skill discovery
 vercel-labs/skills|find-skills
+
+# Frontend quality
 vercel-labs/agent-skills|web-design-guidelines
 
+# Supabase skills
 supabase/agent-skills|supabase
 supabase/agent-skills|supabase-postgres-best-practices
