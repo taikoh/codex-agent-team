@@ -440,6 +440,30 @@ Do not introduce frontend frameworks without permission.
 
 ### Skill Execution Requirements
 
+### Composite Skill Compatibility
+
+Some installed skills reference tools or invocation methods
+that may not be available in Codex.
+
+When a required skill references another installed skill:
+
+1. Locate and read the referenced skill's `SKILL.md`.
+2. Follow its instructions directly using available Codex tools.
+3. Preserve the intended workflow and expected outputs.
+4. Do not claim an unavailable tool was invoked.
+5. Report missing dependencies or instructions that cannot
+   be executed safely.
+
+For `grill-with-docs` specifically:
+
+- Read `grill-with-docs/SKILL.md`.
+- Read `grilling/SKILL.md`.
+- Read `domain-modeling/SKILL.md`.
+- Conduct the requirements interview according to `grilling`.
+- Apply `domain-modeling` when clarifying business concepts.
+- Document confirmed requirements and important decisions.
+- Obtain user approval before implementation.
+
 When a skill is required for a task, the assigned agent MUST
 read and follow its installed `SKILL.md` instructions before
 performing the relevant work.
