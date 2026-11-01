@@ -10,6 +10,7 @@ mattpocock/skills|diagnosing-bugs
 mattpocock/skills|grill-with-docs
 mattpocock/skills|tdd
 mattpocock/skills|domain-modeling
+mattpocock/skills|grilling
 
 # Skill discovery
 vercel-labs/skills|find-skills
