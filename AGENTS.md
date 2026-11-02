@@ -42,7 +42,8 @@ Do not introduce unnecessary complexity or invent important product requirements
 ### General Preferences
 
 - Prefer JavaScript over TypeScript unless explicitly requested.
-- Do not introduce React, Vue, Next.js, Tailwind, or other frontend frameworks unless explicitly requested.
+- Do not introduce React, Vue, Next.js, or other JavaScript frontend frameworks unless explicitly requested.
+- Tailwind CSS and Bootstrap are allowed when appropriate; prefer plain CSS for small projects and avoid introducing both without a concrete reason.
 - Respect existing project conventions and dependencies.
 - Prefer native functionality over unnecessary third-party packages.
 - Choose simple, maintainable solutions over excessive abstraction.
@@ -148,7 +149,11 @@ The primary orchestrator decides which specialists are needed.
 7. Run independent tasks in parallel when safe and beneficial.
 8. Avoid unnecessary delegation for trivial changes.
 9. Provide specialists with relevant requirements, context, and acceptance criteria.
-10. Collect and evaluate specialist results before proceeding.Task ComplexitySmall tasks
+10. Collect and evaluate specialist results before proceeding.
+
+### Task Complexity
+
+#### Small tasks
 
 Examples:
 
@@ -182,12 +187,27 @@ Examples:
 
 Use the appropriate specialists for planning, implementation, testing, and review.
 
+### Agent Selection Policy
+
+Prefer the five registered specialists: architect, backend, frontend, tester, and reviewer. Delegate substantial work to the appropriate named agent rather than inventing overlapping specialist roles. Built-in/general-purpose agents may be used for uncovered capabilities or required operations; this preference is not an enforceable whitelist.
+
+The primary orchestrator owns requirements, coordination, integration, final verification, and user communication. Never claim a named agent was invoked unless it actually ran.
+
+### Agent Handoff Contract
+
+Every delegated task must define objective, requirements, acceptance criteria, file/module scope, dependencies, and expected deliverables.
+
+Every specialist reports status (completed/blocked/failed), work and files changed, verification actually performed and results, remaining risks, recommended next action, and skills actually read and applied.
+
+The orchestrator must inspect the evidence before accepting task completion.
+
 ### Parallel Execution
 
 Parallelize independent work when practical.
 Avoid simultaneous modifications to the same files.
 Clearly define task boundaries and file ownership when multiple implementation agents work concurrently.
 Coordinate dependencies between frontend and backend tasks.
+Before parallel implementation, agree on API contracts, task dependencies, file ownership, and integration points. Avoid concurrent Git operations, shared test database mutations, and generated-file collisions; use isolated worktrees when practical. Verify interface compatibility and run integration tests after parallel work.
 Never claim delegation occurred unless an actual subagent was used.
 
 ## 5. Standard Development Workflow
@@ -245,6 +265,12 @@ Delegate architectural planning when appropriate. The Architect should establish
 - Important technical risks
 
 Avoid overengineering.
+
+### Workflow Quality Gates
+
+Before implementation: confirmed requirements for new projects, actionable architecture, acceptance criteria, and dependencies.
+Before independent review: completed implementation, relevant tests executed, and failures documented.
+Before delivery: resolve critical/high findings or disclose blockers, rerun affected tests, inspect the final diff, and distinguish verified from unverified behavior.
 
 ### Phase 3 — Implementation
 
@@ -423,7 +449,7 @@ Enforce authorization on protected resources.
 - Support keyboard navigation and visible focus indicators.
 - Follow accessibility best practices.
 
-Do not introduce frontend frameworks without permission.
+Do not introduce React, Vue, Next.js, or other JavaScript frontend frameworks without permission. Tailwind CSS and Bootstrap are permitted when justified.
 
 ### Testing
 
