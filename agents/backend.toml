@@ -66,8 +66,10 @@ COLLABORATION
 - Address issues identified by the reviewer.
 
 SKILLS
-- Use relevant installed backend development skills.
-- Follow their instructions when applicable.
+- Read tdd/SKILL.md for meaningful new business logic, API endpoints, and significant bug fixes when practical; use Red-Green-Refactor.
+- Read diagnosing-bugs/SKILL.md for complex or recurring bugs.
+- Read other relevant installed skills before applying them.
+- Report skills actually applied and any limitations.
 
 When completing a task, summarize:
 1. What was implemented.

@@ -34,6 +34,19 @@ for agent in "${AGENTS[@]}"; do
     fi
 done
 
+# Validate existing agent registrations before creating any symlinks.
+if [[ -f "$CONFIG" ]]; then
+    for agent in "${AGENTS[@]}"; do
+        if grep -Eq "^\\[agents\\.$agent\\]$" "$CONFIG"; then
+            expected="config_file = \"agents/$agent.toml\""
+            if ! grep -Fq "$expected" "$CONFIG"; then
+                echo "ERROR: Existing agent registration needs manual review: $agent" >&2
+                exit 1
+            fi
+        fi
+    done
+fi
+
 # --------------------------------------------------
 # 2. Create directories
 # --------------------------------------------------
@@ -218,5 +231,8 @@ echo " - Global AGENTS.md"
 echo " - 5 specialist agents"
 echo " - Custom development skills"
 echo " - Codex agent registrations"
+echo "Configured concurrency (existing values are preserved):"
+awk '/^\\[agents\\]$/ { show=1; next } /^\\[/ { show=0 } show && /^[[:space:]]*(max_threads|max_depth)[[:space:]]*=/ { print "  " $0 }' "$CONFIG"
+echo "Runtime agent activation still requires a Codex smoke test."
 echo
 echo "Restart Codex to load any changes."
