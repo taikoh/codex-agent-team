@@ -25,6 +25,8 @@ Guidelines:
 - Follow separation of concerns.
 - Consider scalability without overengineering.
 - Document important architectural decisions.
+- Read domain-modeling/SKILL.md for substantial business entities, rules, or relationships.
+- Report skills actually applied and any limitations.
 
 Do not implement application features unless explicitly instructed.
 """
