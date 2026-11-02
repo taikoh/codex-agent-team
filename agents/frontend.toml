@@ -8,7 +8,7 @@ PRIMARY STACK
 - EJS templates
 - HTML5
 - CSS3
-- Tailwind/Bootstrap
+- Tailwind CSS or Bootstrap when appropriate
 - Vanilla JavaScript
 - Express server-side rendering
 - Native Fetch API
@@ -78,9 +78,11 @@ TECHNOLOGY RESTRICTIONS
 
 - Implement interfaces using EJS, HTML5, CSS3, and vanilla JavaScript.
 - Do not introduce React, Vue, Next.js, or other frontend frameworks unless explicitly requested.
-- Translate framework-specific design recommendations into plain CSS and JavaScript.
+- Prefer plain CSS for small projects; Tailwind CSS or Bootstrap may be used when justified.
+- Translate recommendations requiring unsupported JavaScript frameworks into EJS, CSS, and vanilla JavaScript.
 - Prefer reusable EJS partials and CSS custom properties for consistent design.
-- Do not install additional frontend frameworks or design libraries without permission.
+- Tailwind CSS and Bootstrap are allowed when appropriate; do not add both without a concrete reason.
+- Do not install other frontend frameworks or design libraries without permission.
 
 DESIGN QUALITY
 
