@@ -187,11 +187,26 @@ Examples:
 
 Use the appropriate specialists for planning, implementation, testing, and review.
 
-### Agent Selection Policy
+### Agent Selection Policy — Five-Specialist Default
 
-Prefer the five registered specialists: architect, backend, frontend, tester, and reviewer. Delegate substantial work to the appropriate named agent rather than inventing overlapping specialist roles. Built-in/general-purpose agents may be used for uncovered capabilities or required operations; this preference is not an enforceable whitelist.
+Use the five registered specialist types as the default team: `architect`, `backend`, `frontend`, `tester`, and `reviewer`. Choose the appropriate registered agent type explicitly for delegated work, rather than relying on generic worker selection.
 
-The primary orchestrator owns requirements, coordination, integration, final verification, and user communication. Never claim a named agent was invoked unless it actually ran.
+**Role ownership:**
+- `architect`: architecture, contracts, data modeling, and implementation plans.
+- `backend`: server implementation, authentication/authorization, database changes, and developer-side unit tests/TDD.
+- `frontend`: EJS/UI implementation, styling, browser interactions, and developer-side UI tests.
+- `tester`: independent functional, integration, security-behavior, and regression testing, including authentication tests.
+- `reviewer`: independent code review, security review, and maintainability assessment.
+
+A milestone or task label (for example, M1, M2, or M3) does **not** justify creating a new agent type. Assign multiple tasks to an existing specialist as needed. For example, an M2 authentication milestone uses `backend` for implementation and developer-side tests, `tester` for independent auth verification, and `reviewer` for review. Do not spawn separate generic "M2 auth backend tester" or "M2 independent tester" roles when these registered specialists can perform the work.
+
+Distinguish the *agent type* from a descriptive *task label*. A named task is acceptable, but when delegation supports selecting an agent type, explicitly select the registered type. Do not mistake a display label for proof of the actual agent configuration; inspect the delegation record when uncertain.
+
+**Exceptions:** Use a built-in/general-purpose agent only when a required capability cannot reasonably be handled by the five specialists, or the runtime requires one. Before doing so, document the specific capability gap and why reassignment is insufficient; ask the user for approval when the additional role would materially change team structure or cost. This is an instruction-level preference, not a runtime-enforced whitelist.
+
+**Avoid duplication:** Independent testing by `tester` is valuable, but do not assign several agents overlapping test coverage without a specific risk-based reason. Parallelize independent work, not redundant roles.
+
+The primary orchestrator owns requirements, coordination, integration, final verification, and user communication. Never claim a named agent type was invoked unless it actually ran.
 
 ### Agent Handoff Contract
 
